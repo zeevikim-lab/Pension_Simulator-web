@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סימולטור מדיניות פנסיה</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#results">דילוג לתוצאות</a>
+  <header><div class="wrap"><h1>סימולטור מדיניות פנסיה</h1>
+    <p>השוו את ההכנסה בפרישה בתרחישים לעובדות ולעובדים מייצגים בישראל, ילידי 1996 המתחילים לחסוך בגיל 30.</p>
+  </div></header>
+  <main class="wrap layout">
+    <aside class="panel" aria-labelledby="assumptions">
+      <h2 id="assumptions">הנחות התרחיש</h2>
+      <form id="controls"></form>
+      <div class="actions">
+        <button id="reset" type="button" disabled>חזרה לייחוס 2026</button>
+        <button id="compare" type="button" disabled>שמירה להשוואה</button>
+      </div>
+    </aside>
+    <div class="content" id="results" tabindex="-1">
+      <section class="panel" aria-labelledby="replacement">
+        <div class="section-top">
+          <h2 id="replacement">יחס תחלופה בפרישה</h2>
+          <label for="benchmark">שכר להשוואה</label>
+          <select id="benchmark" disabled></select>
+        </div>
+        <p id="status" role="status">טוען נתוני תרחישים…</p>
+        <button type="button" id="retry" hidden>טעינה מחדש</button>
+        <div id="cards" class="cards"></div>
+      </section>
+      <section class="panel sensitivity" aria-labelledby="sensitivity">
+        <h2 id="sensitivity">ניתוח רגישות</h2>
+        <p>כל שורה מציגה את טווח יחס התחלופה נטו כולל קצבה, כאשר משנים הנחה אחת בתרחיש הנוכחי.</p>
+        <div id="tornado"></div>
+      </section>
+      <section class="panel" aria-labelledby="studies">
+        <h2 id="studies">מחקרים ומדדים שפורסמו</h2>
+        <p>המחקרים משתמשים באוכלוסיות, בהנחות ובהגדרות שכר שונות. הנתונים מוצגים בנפרד, ללא המרה להגדרות של מודל 2026 או חישוב השפעת מדיניות ביניהם.</p>
+        <label for="study">מחקר להצגה</label>
+        <select id="study" disabled></select>
+        <div id="study-content" aria-live="polite"></div>
+      </section>
+      <details class="panel">
+        <summary>הנחות ומגבלות המודל</summary>
+        <ul>
+          <li>הצבירה בתחילת הקריירה היא אפס. הסכומים מוצגים בשקלים ריאליים של 2026.</li>
+          <li>המודל מניח שזכאות לקצבת אזרח ותיק מתחילה במועד הפרישה, בכפוף לתנאי הזכאות המייצגים במודל.</li>
+          <li>נתוני השכר לפי גיל ומין מבוססים על חתך רוחב של הלמ״ס ב־2024. יחסי השכר המבוטח מבוססים על נתוני ביטוח לאומי מ־2019 במשרות עם כיסוי.</li>
+          <li>הצמדות עתידיות הן הנחות. רכיב הבטחת התשואה מיוצג בקירוב של 5.15% ריאלי על חלק מהנכסים.</li>
+          <li>הביטוח מבוסס על רכיבי מנורה שפורסמו ביולי 2026 ומניח יתרה אקטוארית לא ידועה של אפס. יחס ביטוח של 35% משמש מדד אבחוני בלבד.</li>
+          <li>תקרות ההפקדה ופיצול לקרנות משלימות אינם כלולים, ולכן תוצאות שכר גבוה פשוטות במיוחד. היסטוריית מענקי פיצויים פטורים ממס אינה ידועה.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
