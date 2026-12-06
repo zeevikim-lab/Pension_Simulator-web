@@ -32,14 +32,29 @@ export function createLookup(manifest, fetchShard, limit = 32) {
   };
 }
 
-export async function tornado(manifest, lookup, scenario, benchmark) {
-  const ranges = await Promise.all(manifest.axis_order.map(async axis => {
-    const cases = await Promise.all(manifest.axes[axis].map(async value => ({
-      value,
-      rate: (await lookup({...scenario, [axis]: value}))[6][benchmark][2],
-    })));
-    const sorted = cases.sort((a, b) => a.rate - b.rate);
-    return {axis, low: sorted[0], high: sorted.at(-1)};
-  }));
-  return ranges.sort((a, b) => (b.high.rate - b.low.rate) - (a.high.rate - a.low.rate));
+const sensitivityCases = [
+  ["reference", {}],
+  ["return-low", {market_return: 0.016}],
+  ["return-high", {market_return: 0.075}],
+  ["growth-low", {wage_growth: 0.0075}],
+  ["growth-mid", {wage_growth: 0.012}],
+  ["withdraw-all", {severance_withdrawal: 1}],
+  ["withdraw-none", {severance_withdrawal: 0}],
+  ["retire-70", {retirement: "age_70"}],
+  ["benefit-prices", {benefit_indexation: 0}],
+  ["combined-one", {market_return: 0.016, wage_growth: 0.012, severance_withdrawal: 1}],
+  ["combined-two", {market_return: 0.075, wage_growth: 0.0075, severance_withdrawal: 0}],
+  ["retire-longevity", {retirement: "longevity"}, true],
+  ["benefit-third", {benefit_indexation: 1 / 3}, true],
+  ["return-mid-low", {market_return: 0.033}, true],
+  ["return-mid-high", {market_return: 0.057}, true],
+  ["withdraw-third", {severance_withdrawal: 1 / 3}, true],
+];
+
+export async function sensitivityPoints(manifest, lookup) {
+  return Promise.all(manifest.axes.sex.flatMap(sex => sensitivityCases.map(async ([id, changes, extra = false]) => {
+    const scenario = {...manifest.baseline, sex, wage: 1, ...changes};
+    const row = await lookup(scenario);
+    return {id, sex, changes, extra, rates: row[6].map(benchmark => benchmark[2])};
+  })));
 }

@@ -9,42 +9,96 @@
 </head>
 <body>
   <a class="skip" href="#results">דילוג לתוצאות</a>
-  <header><div class="wrap"><h1>סימולטור מדיניות פנסיה</h1>
-    <p>השוו את ההכנסה בפרישה בתרחישים לעובדות ולעובדים מייצגים בישראל, ילידי 1996 המתחילים לחסוך בגיל 30.</p>
-  </div></header>
+  <header><div class="wrap">סימולטור מדיניות פנסיה</div></header>
   <main class="wrap layout">
-    <aside class="panel" aria-labelledby="assumptions">
-      <h2 id="assumptions">הנחות התרחיש</h2>
-      <form id="controls"></form>
-      <div class="actions">
-        <button id="reset" type="button" disabled>חזרה לייחוס 2026</button>
+    <section class="panel overview" id="results" tabindex="-1" aria-labelledby="replacement">
+      <div class="introduction">
+        <h1>מה תהיה רמת החיים שלנו לאחר הפרישה?</h1>
+        <p>אחד המדדים המקובלים לבחינת הלימות החיסכון הפנסיוני הוא יחס התחלופה – היחס בין ההכנסה החודשית לאחר הפרישה לבין השכר לפני הפרישה.</p>
+        <p>סימולטור זה בוחן את יחס התחלופה הצפוי לחוסכים צעירים בישראל תחת הנחות שונות לגבי התפתחויות כלכליות, התנהגות החוסכים ומדיניות הממשלה. הסימולטור מאפשר לבחון כיצד שינויים בהנחות אלו משפיעים על ההכנסה הצפויה בפרישה בקרב נשים וגברים ברמות שכר שונות.</p>
+      </div>
+      <div class="section-top">
+        <h2 id="replacement">יחס תחלופה לפי שכר</h2>
+        <a class="assumptions-link" href="#assumptions">להנחות התרחיש ↓</a>
+      </div>
+      <p class="muted">הכנסה נטו בפרישה, כולל קצבת אזרח ותיק, כאחוז מהשכר להשוואה.</p>
+      <div class="chart-toolbar">
+        <label for="benchmark">שכר להשוואה</label>
+        <select id="benchmark" disabled></select>
+        <label class="checkbox"><input type="checkbox" id="show-reference" disabled> הצגת קווי ייחוס 2026</label>
+      </div>
+      <p id="status" role="status">טוען נתוני תרחישים…</p>
+      <button type="button" id="retry" hidden>טעינה מחדש</button>
+      <div id="chart-content" hidden>
+        <ul id="chart-legend" class="chart-legend"></ul>
+        <canvas id="wage-chart" aria-hidden="true"></canvas>
+        <p class="axis-label">מכפלת השכר המייצג</p>
+        <details class="chart-data"><summary>נתוני התרשים בטבלה</summary><div id="chart-table"></div></details>
+      </div>
+    </section>
+    <aside class="panel assumptions" aria-labelledby="assumptions">
+      <details id="assumption-panel" open>
+        <summary><h2 id="assumptions">הנחות התרחיש</h2></summary>
+        <div class="package">
+          <label for="package">חבילת הנחות</label>
+          <select id="package" disabled aria-describedby="package-status"></select>
+          <div id="package-status" class="muted" aria-live="polite"></div>
+        </div>
+        <form id="controls"></form>
+        <div class="actions">
+          <button id="reset" type="button" disabled>חזרה לייחוס 2026</button>
+        </div>
+      </details>
+    </aside>
+    <section class="panel sensitivity" aria-labelledby="sensitivity">
+      <div class="section-top">
+        <h2 id="sensitivity">רגישות להנחות המודל</h2>
+        <fieldset class="sensitivity-toggle">
+          <legend class="visually-hidden">מין לניתוח הרגישות</legend>
+          <div class="options">
+            <label class="choice"><input type="radio" name="sensitivity-sex" value="male" checked disabled><span>גבר</span></label>
+            <label class="choice"><input type="radio" name="sensitivity-sex" value="female" disabled><span>אישה</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="muted">בשכר המייצג, בהשוואה לייחוס 2026. כל נקודה מציגה יחס תחלופה נטו כולל קצבת אזרח ותיק.</p>
+      <p class="muted" id="sensitivity-status" role="status">טוען נתוני רגישות…</p>
+      <div id="sensitivity-content" hidden>
+        <ul class="dot-legend">
+          <li><span class="dot reference"></span> ייחוס 2026</li>
+          <li><span class="dot single"></span> שינוי בהנחה אחת</li>
+          <li><span class="dot combined"></span> תרחיש משולב</li>
+        </ul>
+        <div class="plot-scroll" tabindex="0" role="region" aria-label="תרשים רגישות אופקי">
+          <div id="sensitivity-plot"></div>
+        </div>
+        <p class="axis-label">יחס תחלופה נטו כולל קצבת אזרח ותיק</p>
+        <p class="point-detail muted" id="point-detail" role="status">בחרו תווית בתרשים להצגת ההנחות.</p>
+        <button id="sensitivity-more" class="secondary-button" type="button" aria-expanded="false" aria-controls="sensitivity-plot">הצגת חלופות נוספות</button>
+      </div>
+      <button id="sensitivity-retry" type="button" hidden>טעינה מחדש</button>
+    </section>
+    <section class="panel numerical" aria-labelledby="numerical">
+      <div class="section-top">
+        <h2 id="numerical">תוצאות מספריות לפי עובד מייצג</h2>
         <button id="compare" type="button" disabled>שמירה להשוואה</button>
       </div>
-    </aside>
-    <div class="content" id="results" tabindex="-1">
-      <section class="panel" aria-labelledby="replacement">
-        <div class="section-top">
-          <h2 id="replacement">יחס תחלופה בפרישה</h2>
-          <label for="benchmark">שכר להשוואה</label>
-          <select id="benchmark" disabled></select>
-        </div>
-        <p id="status" role="status">טוען נתוני תרחישים…</p>
-        <button type="button" id="retry" hidden>טעינה מחדש</button>
-        <div id="cards" class="cards"></div>
-      </section>
-      <section class="panel sensitivity" aria-labelledby="sensitivity">
-        <h2 id="sensitivity">ניתוח רגישות</h2>
-        <p>כל שורה מציגה את טווח יחס התחלופה נטו כולל קצבה, כאשר משנים הנחה אחת בתרחיש הנוכחי.</p>
-        <div id="tornado"></div>
-      </section>
-      <section class="panel" aria-labelledby="studies">
+      <div id="worker-controls"></div>
+      <p class="muted">הסכומים בשקלים ריאליים של 2026 ומעוגלים לשקל. יחסי התחלופה מחושבים מהסכומים לפני עיגול.</p>
+      <div class="metric" id="selected-result" hidden>
+        <span id="selected-label"></span><strong id="selected-rate" dir="ltr"></strong>
+      </div>
+      <p class="muted" id="empirical-note" hidden></p>
+      <div id="result-table" class="table-scroll"></div>
+    </section>
+      <section class="panel studies" aria-labelledby="studies">
         <h2 id="studies">מחקרים ומדדים שפורסמו</h2>
         <p>המחקרים משתמשים באוכלוסיות, בהנחות ובהגדרות שכר שונות. הנתונים מוצגים בנפרד, ללא המרה להגדרות של מודל 2026 או חישוב השפעת מדיניות ביניהם.</p>
         <label for="study">מחקר להצגה</label>
         <select id="study" disabled></select>
         <div id="study-content" aria-live="polite"></div>
       </section>
-      <details class="panel">
+      <details class="panel limitations">
         <summary>הנחות ומגבלות המודל</summary>
         <ul>
           <li>הצבירה בתחילת הקריירה היא אפס. הסכומים מוצגים בשקלים ריאליים של 2026.</li>
@@ -55,7 +109,6 @@
           <li>תקרות ההפקדה ופיצול לקרנות משלימות אינם כלולים, ולכן תוצאות שכר גבוה פשוטות במיוחד. היסטוריית מענקי פיצויים פטורים ממס אינה ידועה.</li>
         </ul>
       </details>
-    </div>
   </main>
 </body>
 </html>
