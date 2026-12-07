@@ -11,114 +11,41 @@ const labels = {
   tax_indexation: ["הצמדת מדרגות המס ודמי הביטוח", ["למחירים", "שליש מגידול השכר הריאלי", "מלוא גידול השכר הריאלי"]],
   fees: ["דמי ניהול", ["תקרה חוקית", "ממוצע בפועל ב־2024", "הסדר עובדי מדינה (דוגמה)"]],
   severance_withdrawal: ["שיעור משיכת הפיצויים", ["0%", "שליש", "50%", "100%"]],
-  insured_pay: ["שיעור השכר המבוטח", ["משתנה לפי השכר – לפי מחקר במימון הביטוח הלאומי (נתוני 2019)", "90%", "100%"]],
+  insured_pay: ["שיעור השכר המבוטח", ["משתנה לפי השכר – לפי מחקר במימון הביטוח הלאומי (נתוני 2019)", "85%", "100%"]],
   severance_contribution: ["שיעור ההפרשה לפיצויים"],
+  career: ["מסלול תעסוקה וחיסכון", ["רציף מגיל 30", "רציף מגיל 25", "מגיל 25 עם חמש הפסקות של שנה"]],
+  employee_policy: ["הפרשות העובד עד גיל 40", ["6% כרגיל", "0% עד גיל 40"]],
 };
 const groups = [
+  ["תעסוקה והפקדות", ["career", "employee_policy"]],
   ["הנחות כלכליות", ["wage_growth", "market_return"]],
   ["החלטות החוסכים והמעסיקים", ["insured_pay", "fees", "severance_contribution", "severance_withdrawal"]],
   ["גיל הפרישה", ["retirement"]],
   ["מדיניות הממשלה", ["benefit_indexation", "tax_indexation"]],
 ];
 const helpText = {
+  career: "מסלולי גיל 25 מתארים ילידי 2001 שנכנסים ב־2026. במסלול עם הפסקות אין שכר או הפקדות בגילים 30, 35, 40, 45 ו־50. הכיסוי נמשך חמישה חודשים אוטומטית ועוד שבעה בהסדר שנבחר בזמן. הפרמיה ממומנת מצבירת התגמולים.",
+  employee_policy: "בחלופת ההשעיה, העובד אינו מפקיד ואינו מקבל זיכוי על הפקדה בשנות העבודה עד גיל 40. בגיל 40 חוזרת הפקדת העובד ל־6%. הפקדות המעסיק והפיצויים ממשיכות בשנות העבודה. בתרגיל המדיניות נשמר בסיס הכיסוי הביטוחי הרגיל.",
+
   sex: "הבחירה משפיעה על גיל הייחוס לפרישה, מקדמי המרה, ביטוח ופרופיל השכר לפי גיל ומין.",
-  wage: "מכפלה קבועה של השכר המייצג או מסלול לפי גיל ומין מנתוני הלמ״ס לשנת 2024. שכר גבוה מגדיל הפקדות, אך גם את השכר שלפיו נמדד יחס התחלופה.",
+  wage: "מכפלה קבועה של השכר המייצג או מסלול לפי גיל ומין מנתוני הלמ״ס לשנת 2024. בגילים 25–29 משתמשים ביחס השכר של קבוצת הגיל הצעירה ביותר הזמינה. שכר גבוה מגדיל הפקדות, אך גם את השכר שלפיו נמדד יחס התחלופה.",
   wage_growth: "קצב העלייה של שכר המשק מעבר לעליית המחירים. הוא משפיע על השכר לאורך הקריירה ועל סכומים שנבחר להצמיד לשכר.",
   market_return: "תשואה שנתית של רכיב השוק אחרי אינפלציה ולפני דמי ניהול. תשואה גבוהה מגדילה את הצבירה. מנגנון הבטחת התשואה מיוצג בנפרד בקירוב.",
   insured_pay: "רק חלק זה של השכר משמש לחישוב ההפקדות. במחקר, השכר המבוטח היה 75.9%–90.7% מהשכר במשרות עם כיסוי. אין זה שיעור העובדים המכוסים. המיפוי משכר מייצג לנתוני המחקר הוא להמחשה. השכר המבוטח בפועל תלוי ברכיבי השכר ובהסדר החל.",
   severance_withdrawal: "משיכה מפחיתה את הכסף שנשאר לצבור תשואה ולממן קצבה. האפשרויות מתארות שיעורים בתרחיש, בכפוף לזכויות ולתנאים החלים בפועל.",
   fees: "דמי ניהול מההפקדה ומהצבירה מקטינים את החיסכון. התקרה היא מגבלה חוקית. הממוצע הוא נתון שנצפה וההסדר הוא דוגמה חוזית.",
   severance_contribution: "במודל 6% הוא שיעור ההפקדה המזערי לפי הסדר פנסיית חובה. 8.33% מדגים הפקדה מלאה בהסדר מתאים. הזכויות וההפקדות בפועל תלויות בדין ובהסכם החל.",
-  retirement: "דחיית פרישה מאריכה את תקופת החיסכון ומשנה את מקדם הקצבה. במודל הזכאות לקצבת אזרח ותיק מתחילה בפרישה בכפוף להנחות הזכאות, גם בחלופות המדיניות.",
+  retirement: "דחיית פרישה מאריכה את תקופת החיסכון ומשנה את מקדם הקצבה. במודל הזכאות לקצבת אזרח ותיק מתחילה בפרישה בכפוף להנחות הזכאות, גם בחלופות המדיניות. גיל 68 וחצי בחלופת תוחלת החיים משותף גם למסלולי הכניסה בגיל 25.",
   benefit_indexation: "הצמדה קובעת איך קצבת אזרח ותיק גדלה עם הזמן. מעבר להצמדה למחירים אפשר להוסיף חלק מגידול השכר הריאלי או את כולו.",
   tax_indexation: "הצמדה קובעת כיצד ספי מס ודמי ביטוח מתקדמים ביחס לשכר. כשהספים עולים לאט מהשכר, חלק גדול יותר מהשכר עשוי להתחייב בשיעורים גבוהים יותר.",
 };
-const packageNotes = {
-  reference_2026: "החבילה מחזירה את הנחות המדיניות והכלכלה לייחוס 2026. מאפייני העובד בטבלה נבחרים בנפרד.",
-  custom: "ההנחות שונו ביחס לחבילת הייחוס של 2026.",
-  oecd_israel_2025: "חבילה להפעלה אינה זמינה. מכפלות 1 ו־2 זמינות במודל; מכפלת 0.5, תחילת עבודה בגיל 22 ותשואה נטו של 2.5% אינן שקולות להגדרות שבמודל. המדדים שפורסמו מוצגים בנפרד.",
-  mof_2016: "חבילה להפעלה אינה זמינה. גיל הכניסה 30 וגיל פרישה 67 לגברים זמינים, אך גיל 62 לנשים והכיול ההיסטורי אינם זמינים ברשת. מוצגים המדדים שפורסמו והשחזור המקורב בנפרד.",
-  simhon_zupnik_2026: "חבילה להפעלה אינה זמינה. ביטול הפקדות עובד עד גיל 40 ומסלולי שכר לפי חמישונים אינם זמינים ברשת. אימות המקור הטכני עדיין נדרש.",
-};
-const denominators = ["שכר אחרון", "שכר בגיל 60 (ריאלי קבוע)", "שכר בגיל 60 (מקודם לפרישה)", "ממוצע שכר בעשר השנים האחרונות"];
+const denominators = ["שכר אחרון", "שכר בגיל 60 (ריאלי קבוע)", "שכר בגיל 60 (מקודם לפרישה)", "ממוצע שכר בעשר השנים האחרונות", "שכר בגיל 65 (ריאלי קבוע)"];
 const pct = new Intl.NumberFormat("he-IL", {style: "percent", maximumFractionDigits: 2});
 const money = new Intl.NumberFormat("he-IL", {style: "currency", currency: "ILS", maximumFractionDigits: 0});
-const percent = value => pct.format(value);
+const percent = value => value == null ? "—" : pct.format(value);
 const optionLabel = (axis, value) => labels[axis][1]?.[manifest.axes[axis].indexOf(value)] ?? percent(value);
-let manifest, studies, lookup, selection, comparison, request = 0;
+let manifest, lookup, selection, request = 0;
 let chartSeries = [];
-
-const studyLabels = {
-  reference_2026: "תרחיש הייחוס של 2026",
-  mof_2016: "משרד האוצר (2016)",
-  oecd_israel_2025: "OECD — ישראל (2025)",
-  simhon_zupnik_2026: "שמחון וזופניק (2026)",
-};
-const studyNotes = {
-  reference_2026: "מודל לעובד או לעובדת מייצגים, ילידי 1996, המתחילים לחסוך בגיל 30. כפתור החזרה לייחוס מחזיר את הנחות 2026. מאפייני העובד בטבלה נבחרים בנפרד.",
-  mof_2016: "שחזור היסטורי מקורב לילידי 1986. שכר התחלתי, מסים, דמי ביטוח, עלויות ביטוח וקצבת אזרח ותיק לנשים מסתמכים בחלקם על אומדנים. הקצה העליון של רגישות התשואה טרם שוחזר. הנתונים כאן מחושבים ביחס לשכר האחרון במודל ההיסטורי.",
-  oecd_israel_2025: "נתונים שפורסמו בטבלאות 4.1 ו־4.4. המודל של OECD מניח עובד יחיד שמתחיל בגיל 22 ומשתכר מכפלה קבועה של השכר הממוצע. יחסי התחלופה כוללים קצבאות ומחושבים ביחס לשכר האישי לפני הפרישה.",
-  simhon_zupnik_2026: "הסימולציה אינה זמינה עד לאימות המקור הטכני המלא. גילי הקריירה, מסלולי השכר, מימון הביטוח, התשואות, המסים והגדרת השכר להשוואה טרם אומתו.",
-};
-const sourceLabels = {
-  reference_2026: ["מדריך מס הכנסה ל־2026", "עדכון קצבאות ביטוח לאומי ל־2026", "מחקר השכר המבוטח"],
-  mof_2016: ["המחקר המקורי של משרד האוצר"],
-  oecd_israel_2025: ["הדוח המלא", "שיטת החישוב", "טבלת יחסי תחלופה ברוטו", "טבלת יחסי תחלופה נטו"],
-  simhon_zupnik_2026: ["הודעת המועצה הלאומית לכלכלה", "קובץ שמופיע בהודעה", "ערוץ הפרסומים של משרד ראש הממשלה"],
-};
-const measureLabels = {
-  gross_occupational: "תעסוקתי ברוטו",
-  net_occupational: "תעסוקתי נטו",
-  net_with_benefit: "נטו כולל קצבה",
-};
-
-function studyTable(caption, headings, rows) {
-  const table = node("table");
-  table.append(node("caption", caption));
-  const header = table.createTHead().insertRow();
-  for (const heading of headings) {
-    const cell = node("th", heading);
-    cell.scope = "col";
-    header.append(cell);
-  }
-  const body = table.createTBody();
-  for (const [label, ...values] of rows) {
-    const row = body.insertRow();
-    const cell = node("th", label);
-    cell.scope = "row";
-    row.append(cell);
-    for (const value of values) row.append(node("td", percent(value)));
-  }
-  return table;
-}
-
-function renderStudy() {
-  const id = el("study").value;
-  const study = studies.presets[id];
-  const panel = el("study-content");
-  panel.replaceChildren(node("p", studyNotes[id]));
-  const sex = selection.sex;
-  const sexLabel = optionLabel("sex", sex);
-  if (id === "mof_2016") {
-    const {published, proxy} = study.by_sex[sex];
-    panel.append(studyTable(`שכר אחרון · ${sexLabel}`, ["יחס תחלופה", "פורסם", "שחזור מקורב"],
-      Object.entries(published).map(([key, value]) => [measureLabels[key], value, proxy[key]])));
-  }
-  if (id === "oecd_israel_2025") {
-    panel.append(studyTable(`מדדים שפורסמו · ${sexLabel}`, ["מכפלת שכר", "ברוטו", "נטו"],
-      Object.entries(study.published_by_multiple).sort(([a], [b]) => Number(a) - Number(b))
-        .map(([multiple, values]) => [`×${multiple}`, values[sex].gross_with_benefit, values[sex].net_with_benefit])));
-  }
-  const sources = node("ul", undefined, "study-sources");
-  for (const [index, url] of study.sources.entries()) {
-    const item = node("li");
-    const link = node("a", sourceLabels[id][index]);
-    link.href = url;
-    item.append(link);
-    sources.append(item);
-  }
-  panel.append(sources);
-}
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -148,8 +75,6 @@ async function fetchShard(name) {
   return (await fetchFile(name.replace(/\.gz$/, ""))).json();
 }
 
-const workerAxes = ["sex", "wage"];
-
 function axisControl(axis) {
   const field = node("fieldset");
   field.id = axis;
@@ -164,7 +89,7 @@ function axisControl(axis) {
   help.hidden = true;
   if (axis === "insured_pay") {
     const source = node("a", "למחקר השכר המבוטח");
-    source.href = studies.presets.reference_2026.sources[2];
+    source.href = "https://www.btl.gov.il/Mediniyut/BakashatNetunim/dohot/Documents/Spivak2023.pdf";
     help.append(" ", source);
   }
   info.onclick = () => {
@@ -182,7 +107,6 @@ function axisControl(axis) {
     radio.value = index;
     radio.onchange = () => {
       selection = {...selection, [axis]: value};
-      if (!workerAxes.includes(axis)) syncPackage();
       refresh();
     };
     label.append(radio, node("span", optionLabel(axis, value)));
@@ -203,47 +127,17 @@ function controls() {
     group.append(...axes.map(axisControl));
     form.append(group);
   }
-  el("worker-controls").replaceChildren(...workerAxes.map(axisControl));
+  el("worker-controls").replaceChildren(axisControl("sex"));
 
   const benchmark = el("benchmark");
   benchmark.replaceChildren();
   denominators.forEach((label, index) => benchmark.add(new Option(label, index)));
-  const study = el("study");
-  const packageSelect = el("package");
-  study.replaceChildren();
-  packageSelect.replaceChildren();
-  for (const id of ["reference_2026", "oecd_israel_2025", "mof_2016", "simhon_zupnik_2026"]) {
-    study.add(new Option(studyLabels[id], id));
-    packageSelect.add(new Option(studyLabels[id], id));
-  }
-  const custom = new Option("הנחות מותאמות", "custom");
-  custom.disabled = true;
-  packageSelect.add(custom);
-  study.value = studies.default;
-  study.onchange = renderStudy;
   benchmark.onchange = () => {
     refresh();
     refreshSensitivity();
   };
-  el("show-reference").onchange = refresh;
-  for (const control of [study, packageSelect, benchmark, el("show-reference"), el("reset"), el("compare")]) {
-    control.disabled = false;
-  }
-  packageSelect.onchange = () => {
-    const id = packageSelect.value;
-    if (id === studies.default) resetAssumptions();
-    else {
-      study.value = id;
-      renderStudy();
-      showPackageStatus(id);
-    }
-  };
+  benchmark.disabled = el("reset").disabled = false;
   el("reset").onclick = resetAssumptions;
-  el("compare").onclick = () => {
-    comparison = comparison ? null : {...selection};
-    el("compare").textContent = comparison ? "הסרת תרחיש ההשוואה" : "שמירה להשוואה";
-    refresh();
-  };
   for (const radio of document.querySelectorAll('input[name="sensitivity-sex"]')) {
     radio.disabled = false;
     radio.onchange = refreshSensitivity;
@@ -251,42 +145,23 @@ function controls() {
   syncControls();
 }
 
-function showPackageStatus(id) {
-  const status = el("package-status");
-  status.textContent = packageNotes[id];
-  if (id !== studies.default && id !== "custom") {
-    const link = node("a", "למחקר ולמקורות");
-    link.href = "#studies";
-    status.append(" ", link);
-  }
-}
-
-function syncPackage() {
-  const isReference = Object.entries(manifest.baseline).every(([axis, value]) => workerAxes.includes(axis) || selection[axis] === value);
-  const id = isReference ? studies.default : "custom";
-  el("package").value = id;
-  showPackageStatus(id);
-}
-
 function syncControls() {
-  for (const axis of manifest.axis_order) {
+  for (const axis of manifest.axis_order.filter(axis => axis !== "wage")) {
     el(axis).querySelectorAll("input")[manifest.axes[axis].indexOf(selection[axis])].checked = true;
   }
-  syncPackage();
 }
 
 function resetAssumptions() {
   selection = {...manifest.baseline, sex: selection.sex, wage: selection.wage};
   syncControls();
-  el("study").value = studies.default;
   refresh();
 }
 
-function renderResults(cases, results, benchmark) {
+function renderResults(results, benchmark) {
   const table = node("table", undefined, "results-table");
   table.append(node("caption", `שכר להשוואה: ${denominators[benchmark]}`));
   const header = table.createTHead().insertRow();
-  ["מדד", ...cases.map(([title]) => title)].forEach((heading, index) => {
+  ["מדד", ...wageLabels].forEach((heading, index) => {
     const cell = node("th", heading);
     cell.scope = "col";
     if (index) cell.dataset.scenarioId = results[index - 1][0];
@@ -297,7 +172,7 @@ function renderResults(cases, results, benchmark) {
     const body = table.createTBody();
     const groupHeading = node("th", title);
     groupHeading.scope = "rowgroup";
-    groupHeading.colSpan = cases.length + 1;
+    groupHeading.colSpan = results.length + 1;
     body.insertRow().append(groupHeading);
     for (const [label, value, format] of rows) {
       const row = body.insertRow();
@@ -312,14 +187,14 @@ function renderResults(cases, results, benchmark) {
     }
   }
 
-  const nis = value => money.format(value);
+  const nis = value => value == null ? "—" : money.format(value);
   const wageRows = [
     ["שכר חודשי אחרון ברוטו", row => row[8], nis],
     ["שכר חודשי אחרון נטו", row => row[5], nis],
   ];
   if (benchmark) wageRows.push(
-    ["שכר חודשי להשוואה ברוטו", row => row[9][benchmark - 1][0], nis],
-    ["שכר חודשי להשוואה נטו", row => row[9][benchmark - 1][1], nis],
+    ["שכר חודשי להשוואה ברוטו", row => row[9][benchmark - 1]?.[0], nis],
+    ["שכר חודשי להשוואה נטו", row => row[9][benchmark - 1]?.[1], nis],
   );
   section("לפני הפרישה", wageRows);
   section("הכנסה חודשית בפרישה", [
@@ -329,9 +204,9 @@ function renderResults(cases, results, benchmark) {
     ["סך ההכנסה נטו", row => row[10], nis],
   ]);
   section("יחסי תחלופה", [
-    ["תעסוקתי ברוטו", row => row[6][benchmark][0], percent],
-    ["תעסוקתי נטו", row => row[6][benchmark][1], percent],
-    ["נטו כולל קצבת אזרח ותיק", row => row[6][benchmark][2], percent],
+    ["תעסוקתי ברוטו", row => row[6][benchmark]?.[0], percent],
+    ["תעסוקתי נטו", row => row[6][benchmark]?.[1], percent],
+    ["נטו כולל קצבת אזרח ותיק", row => row[6][benchmark]?.[2], percent],
   ]);
   section("צבירה וגיל פרישה", [
     ["נכסים שנצברו לפרישה", row => row[1], nis],
@@ -340,16 +215,7 @@ function renderResults(cases, results, benchmark) {
   ]);
   const container = el("result-table");
   container.replaceChildren(table);
-  // A saved comparison can make the table wider than the smallest screen.
-  if (comparison) {
-    container.tabIndex = 0;
-    container.setAttribute("role", "region");
-    container.setAttribute("aria-labelledby", "numerical");
-  } else {
-    container.removeAttribute("tabindex");
-    container.removeAttribute("role");
-    container.removeAttribute("aria-labelledby");
-  }
+
 }
 
 const sensitivityLabels = {
@@ -361,8 +227,6 @@ const sensitivityLabels = {
   "withdraw-none": "ללא משיכה",
   "retire-70": "פרישה בגיל 70",
   "benefit-prices": "קצבה צמודה למחירים",
-  "combined-one": "שילוב א׳",
-  "combined-two": "שילוב ב׳",
   "retire-longevity": "פרישה בגיל 68½",
   "benefit-third": "קצבה צמודה לשליש",
   "return-mid-low": "תשואה 3.3%",
@@ -371,104 +235,57 @@ const sensitivityLabels = {
 };
 let sensitivityData, sensitivityPending;
 let sensitivityVersion = 0;
-let plotPoints = [];
-let plotTicks = [];
-
-function sensitivityDescription(point) {
-  const assumptions = Object.entries(point.changes);
-  if (!assumptions.length) {
-    return `הנחות ייחוס 2026. צמיחת השכר הריאלית בייחוס היא ${percent(manifest.baseline.wage_growth)}, הגבוהה מבין האפשרויות במודל.`;
-  }
-  return assumptions.map(([axis, value]) => `${labels[axis][0]}: ${optionLabel(axis, value)}`)
-    .join(" · ") + ". יתר ההנחות לפי ייחוס 2026.";
-}
-
-function positionSensitivity() {
-  const plot = el("sensitivity-plot");
-  const width = plot.clientWidth;
-  if (!width || !plotPoints.length) return;
-  const padding = 32;
-  const x = fraction => padding + fraction * (width - 2 * padding);
-  const labelWidth = 116;
-  const lanes = [[], []];
-  for (const [index, point] of plotPoints.entries()) {
-    point.x = x(point.fraction);
-    point.center = Math.max(labelWidth / 2, Math.min(width - labelWidth / 2, point.x));
-    const firstSide = index % 2;
-    const available = rightEdges => {
-      const lane = rightEdges.findIndex(edge => edge + 5 <= point.center - labelWidth / 2);
-      return lane < 0 ? rightEdges.length : lane;
-    };
-    const firstLane = available(lanes[firstSide]);
-    const otherLane = available(lanes[1 - firstSide]);
-    point.side = firstLane <= otherLane ? firstSide : 1 - firstSide;
-    point.lane = Math.min(firstLane, otherLane);
-    lanes[point.side][point.lane] = point.center + labelWidth / 2;
-  }
-  const laneHeight = 42;
-  const axis = lanes[0].length * laneHeight + 20;
-  plot.style.height = `${axis + 30 + lanes[1].length * laneHeight}px`;
-  plot.style.setProperty("--axis-y", `${axis}px`);
-  for (const [tick, fraction] of plotTicks) tick.style.left = `${x(fraction)}px`;
-  for (const {button, dot, leader, x: px, center, side, lane} of plotPoints) {
-    const up = side === 0;
-    const labelY = up ? axis - 22 - laneHeight * lane : axis + 35 + laneHeight * lane;
-    const dx = center - px;
-    const dy = labelY - axis;
-    button.style.left = `${center}px`;
-    button.style.top = `${labelY}px`;
-    button.style.width = `${labelWidth}px`;
-    dot.style.left = leader.style.left = `${px}px`;
-    leader.style.width = `${Math.hypot(dx, dy)}px`;
-    leader.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
-  }
-}
+const signed = new Intl.NumberFormat("he-IL", {maximumFractionDigits: 2, signDisplay: "exceptZero"});
 
 function renderSensitivity(benchmark) {
-  const plot = el("sensitivity-plot");
-  const more = el("sensitivity-more").getAttribute("aria-expanded") === "true";
   const sex = document.querySelector('input[name="sensitivity-sex"]:checked').value;
-  const all = sensitivityData.map(point => ({...point, rate: point.rates[benchmark]}));
-  // The domain includes both sexes and the additional points, so revealing
-  // alternatives or switching sex never changes the scale for this denominator.
-  const tickStep = 10;
-  const low = Math.floor(Math.min(...all.map(point => point.rate)) * 100 / tickStep) * tickStep;
-  const high = Math.ceil(Math.max(...all.map(point => point.rate)) * 100 / tickStep) * tickStep;
-  const fraction = rate => (rate * 100 - low) / (high - low);
-  plot.replaceChildren(node("span", undefined, "sensitivity-axis"));
-  plotTicks = [];
-  for (let tick = low; tick <= high; tick += tickStep) {
-    const label = node("span", `${tick}%`, "plot-tick");
-    plotTicks.push([label, fraction(tick / 100)]);
-    plot.append(label);
+  const references = Object.fromEntries(sensitivityData.filter(point => point.id === "reference")
+    .map(point => [point.sex, point.rates[benchmark]]));
+  const alternatives = sensitivityData.filter(point => point.id !== "reference" &&
+    point.rates[benchmark] != null && references[point.sex] != null).map(point => ({
+    ...point, rate: point.rates[benchmark],
+    delta: (point.rates[benchmark] - references[point.sex]) * 100,
+  }));
+  const limit = Math.max(5, Math.ceil(Math.max(...alternatives.map(point => Math.abs(point.delta))) / 5) * 5);
+  const reference = el("sensitivity-reference");
+  reference.textContent = `יחס תחלופה בייחוס 2026: ${percent(references[sex])}`;
+  reference.dataset.rate = references[sex];
+  const plot = el("sensitivity-plot");
+  if (references[sex] == null) {
+    plot.replaceChildren(node("p", "אין שכר בגיל ההשוואה בתרחיש הייחוס."));
+    el("sensitivity-content").hidden = false;
+    return;
   }
-
-  plotPoints = all.filter(point => point.sex === sex && (more || !point.extra))
-    .sort((a, b) => a.rate - b.rate).map(point => {
-      const kind = point.id === "reference" ? "reference" : Object.keys(point.changes).length > 1 ? "combined" : "single";
-      const button = node("button", undefined, `point-label ${kind}`);
-      button.type = "button";
-      button.dataset.point = point.id;
-      button.dataset.rate = point.rate;
-      const title = kind === "reference"
-        ? `ייחוס · צמיחה ${percent(manifest.baseline.wage_growth)}`
-        : sensitivityLabels[point.id];
-      button.append(node("span", title), node("strong", percent(point.rate)));
-      const description = sensitivityDescription(point);
-      button.title = description;
-      button.onclick = button.onfocus = () => {
-        el("point-detail").textContent = `${title} · ${description}`;
-      };
-      const dot = node("span", undefined, `plot-dot dot ${kind}`);
-      const leader = node("span", undefined, "plot-leader");
-      dot.setAttribute("aria-hidden", "true");
-      leader.setAttribute("aria-hidden", "true");
-      plot.append(leader, dot, button);
-      return {fraction: fraction(point.rate), button, dot, leader};
-    });
-  el("point-detail").textContent = "בחרו תווית בתרשים להצגת ההנחות.";
+  plot.dataset.scale = limit;
+  const axis = node("div", undefined, "bar-axis");
+  axis.dir = "ltr";
+  axis.append(node("span", signed.format(-limit)), node("span", "0"), node("span", signed.format(limit)));
+  const heading = node("div", undefined, "bar-row bar-heading");
+  heading.append(node("span", "חלופה"), axis, node("span", "פער · תוצאה"));
+  plot.replaceChildren(heading);
+  const sorted = alternatives.filter(point => point.sex === sex).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  for (const point of sorted) {
+    const row = node("div", undefined, "bar-row");
+    row.dataset.point = point.id;
+    row.dataset.rate = point.rate;
+    row.dataset.delta = point.delta;
+    const track = node("span", undefined, "bar-track");
+    track.setAttribute("aria-hidden", "true");
+    const bar = node("span", undefined, point.delta < 0 ? "bar negative" : "bar positive");
+    bar.style.width = `${Math.abs(point.delta) / (2 * limit) * 100}%`;
+    track.append(bar);
+    const numbers = node("span", undefined, "bar-numbers");
+    const delta = node("strong", signed.format(point.delta));
+    delta.dir = "ltr";
+    const rate = node("span", percent(point.rate));
+    rate.dir = "ltr";
+    numbers.append(delta, rate);
+    const description = Object.entries(point.changes).map(([key, value]) => `${labels[key][0]}: ${optionLabel(key, value)}`).join("");
+    row.title = description;
+    row.append(node("span", sensitivityLabels[point.id]), track, numbers);
+    plot.append(row);
+  }
   el("sensitivity-content").hidden = false;
-  positionSensitivity();
 }
 
 async function refreshSensitivity() {
@@ -494,20 +311,13 @@ async function refreshSensitivity() {
   }
 }
 
-const wageLabels = ["⅔", "1", "1.5", "2"];
+const wageLabels = ["⅔", "1", "1.5", "2", "לפי גיל ומין"];
 const colors = {male: "#086953", female: "#9b481f"};
 
-async function wageSeries(scenario, benchmark, showReference) {
-  const cases = manifest.axes.sex.map(sex => ({...scenario, sex}));
-  const lines = cases.map(item => ({scenario: item, reference: false}));
-  if (showReference) {
-    for (const {sex} of cases) lines.push({scenario: {...manifest.baseline, sex}, reference: true});
-  }
-  return Promise.all(lines.map(async line => {
-    const {sex} = line.scenario;
-    const values = await Promise.all(manifest.axes.wage.filter(wage => typeof wage === "number")
-      .map(async wage => (await lookup({...line.scenario, wage}))[6][benchmark][2]));
-    return {...line, sex, values, label: `${optionLabel("sex", sex)}${line.reference ? " · ייחוס 2026" : ""}`};
+async function wageSeries(scenario, benchmark) {
+  return Promise.all(manifest.axes.sex.map(async sex => {
+    const rows = await Promise.all(manifest.axes.wage.map(wage => lookup({...scenario, sex, wage})));
+    return {sex, rows, values: rows.map(row => row[6][benchmark]?.[2]), label: optionLabel("sex", sex)};
   }));
 }
 
@@ -522,13 +332,15 @@ function drawChart() {
   const ctx = canvas.getContext("2d");
   ctx.scale(scale, scale);
 
-  const left = 44, right = width - 18, top = 14, bottom = height - 31;
-  const values = chartSeries.flatMap(line => line.values);
+  const left = 45, right = width - 12, top = 25, bottom = height - 35;
+  const split = left + (right - left) * .75;
+  const empiricalX = (split + right) / 2;
+  const values = chartSeries.flatMap(line => line.values).filter(value => value != null);
   const interval = .1;
   const low = Math.floor(Math.min(...values) / interval) * interval;
   const high = Math.max(low + 2 * interval, Math.ceil(Math.max(...values) / interval) * interval);
   const wages = manifest.axes.wage.filter(wage => typeof wage === "number");
-  const x = wage => left + (wage - wages[0]) / (wages.at(-1) - wages[0]) * (right - left);
+  const x = wage => left + (wage - wages[0]) / (wages.at(-1) - wages[0]) * (split - left - 48) + 22;
   const y = rate => bottom - (rate - low) / (high - low) * (bottom - top);
   ctx.font = "13px system-ui";
   ctx.textBaseline = "middle";
@@ -544,38 +356,54 @@ function drawChart() {
   }
   ctx.textAlign = "center";
   wages.forEach((wage, index) => ctx.fillText(wageLabels[index], x(wage), bottom + 19));
+  ctx.fillText("לפי גיל ומין", empiricalX, bottom + 19);
+  ctx.strokeStyle = "#a9bcb4";
+  ctx.beginPath();
+  ctx.moveTo(split, top);
+  ctx.lineTo(split, bottom);
+  ctx.stroke();
 
-  for (const line of [...chartSeries].reverse()) {
+  for (const line of [...chartSeries].reverse().filter(line => line.values.some(value => value != null))) {
     ctx.strokeStyle = ctx.fillStyle = colors[line.sex];
-    ctx.lineWidth = line.reference ? 5 : 2.5;
-    ctx.globalAlpha = line.reference ? .53 : 1;
-    ctx.setLineDash(line.reference ? [6, 5] : []);
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     wages.forEach((wage, index) => ctx.lineTo(x(wage), y(line.values[index])));
     ctx.stroke();
-    if (line.reference) continue;
-    wages.forEach((wage, index) => {
-      const px = x(wage), py = y(line.values[index]);
+    [...wages.map(x), empiricalX].forEach((px, index) => {
+      const py = y(line.values[index]);
       ctx.beginPath();
       if (line.sex === "male") ctx.arc(px, py, 4, 0, Math.PI * 2);
       else ctx.rect(px - 4, py - 4, 8, 8);
       ctx.fill();
     });
   }
+  ctx.font = width < 440 ? "600 10px system-ui" : "600 12px system-ui";
+  const [male, female] = chartSeries;
+  [...wages.map(x), empiricalX].forEach((px, index) => {
+    const ordered = [male, female].filter(line => line.values[index] != null)
+      .sort((a, b) => b.values[index] - a.values[index]);
+    ordered.forEach((line, position) => {
+      ctx.fillStyle = colors[line.sex];
+      const label = percent(line.values[index]);
+      const py = y(line.values[index]) + (position === 0 ? -12 : 12);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 3;
+      ctx.strokeText(label, px, py);
+      ctx.fillText(label, px, py);
+    });
+  });
 }
 
 function renderChart(series) {
   chartSeries = series;
   const legend = el("chart-legend");
-  legend.replaceChildren(...series.map(line => {
-    const item = node("li", line.label, `${line.sex}${line.reference ? " reference" : ""}`);
+  legend.replaceChildren(...series.filter(line => line.values.some(value => value != null)).map(line => {
+    const item = node("li", line.label, `${line.sex}`);
     const swatch = node("span");
     swatch.setAttribute("aria-hidden", "true");
     item.prepend(swatch);
     return item;
   }));
-  el("chart-table").replaceChildren(studyTable("נטו כולל קצבה לפי מכפלת שכר",
-    ["תרחיש", ...wageLabels], series.map(line => [line.label, ...line.values])));
   el("chart-content").hidden = false;
   drawChart();
 }
@@ -583,40 +411,24 @@ function renderChart(series) {
 async function refresh() {
   const version = ++request;
   const scenario = selection;
-  renderStudy();
   const benchmark = Number(el("benchmark").value);
-  const reference = {...manifest.baseline, sex: scenario.sex};
-  const cases = [["נוכחי", scenario], ["ייחוס 2026", reference]];
-  if (comparison) cases.push(["השוואה שמורה", comparison]);
   el("retry").hidden = true;
   el("status").textContent = "טוען נתוני תרחישים…";
   el("chart-content").setAttribute("aria-busy", "true");
   el("result-table").setAttribute("aria-busy", "true");
   const insuredRate = el("insured_pay").querySelector(".insured-rate");
   try {
-    const [results, series] = await Promise.all([
-      Promise.all(cases.map(([, item]) => lookup(item))),
-      wageSeries(scenario, benchmark, el("show-reference").checked),
-    ]);
+    const series = await wageSeries(scenario, benchmark);
     if (version !== request) return;
     renderChart(series);
-    renderResults(cases, results, benchmark);
-    const rate = results[0][6][benchmark][2];
-    const note = el("empirical-note");
-    note.hidden = scenario.wage !== "empirical";
-    note.textContent = note.hidden ? "" :
-      `פרופיל השכר לפי גיל ומין (${optionLabel("sex", scenario.sex)}): ${percent(rate)}. לפרופיל זה אין מכפלת שכר קבועה.`;
-    el("selected-rate").textContent = percent(rate);
-    el("selected-label").textContent = `התרחיש הנבחר · ${optionLabel("sex", scenario.sex)} · ${optionLabel("wage", scenario.wage)}`;
-    el("selected-result").hidden = false;
+    const {rows} = series.find(line => line.sex === scenario.sex);
+    renderResults(rows, benchmark);
     el("status").textContent = "";
     el("chart-content").removeAttribute("aria-busy");
     el("result-table").removeAttribute("aria-busy");
     insuredRate.hidden = scenario.insured_pay !== "study_2019";
     if (scenario.insured_pay === "study_2019") {
-      const basis = scenario.wage === "empirical" ?
-        "לאורך הקריירה, משוקלל לפי שכר וחודשי עבודה" : "בחודש העבודה האחרון";
-      insuredRate.textContent = `שיעור מבוטח לעובד שבטבלה ${basis}: ${percent(results[0][11])}`;
+      insuredRate.textContent = `שיעור מבוטח בשכר המייצג בחודש העבודה האחרון (${optionLabel("sex", scenario.sex)}): ${percent(rows[1][11])}`;
     }
   } catch (error) {
     if (version === request) showError(error);
@@ -628,7 +440,6 @@ function showError(error) {
   el("chart-content").removeAttribute("aria-busy");
   el("result-table").removeAttribute("aria-busy");
   el("chart-content").hidden = true;
-  el("selected-result").hidden = true;
   el("result-table").replaceChildren();
   el("status").textContent = "לא ניתן לטעון את כל נתוני התרחיש.";
   el("retry").hidden = false;
@@ -636,9 +447,7 @@ function showError(error) {
 
 async function start() {
   try {
-    [manifest, studies] = await Promise.all(
-      ["manifest.json", "studies.json"].map(async name => (await fetchFile(name)).json()),
-    );
+    manifest = await (await fetchFile("manifest.json")).json();
     selection = {...manifest.baseline, sex: manifest.axes.sex[0]};
     lookup = createLookup(manifest, fetchShard);
     controls();
@@ -652,14 +461,7 @@ async function start() {
 if (matchMedia("(max-width: 760px)").matches) el("assumption-panel").open = false;
 document.querySelector(".assumptions-link").onclick = () => { el("assumption-panel").open = true; };
 new ResizeObserver(drawChart).observe(el("wage-chart"));
-new ResizeObserver(positionSensitivity).observe(el("sensitivity-plot"));
-el("sensitivity-more").onclick = event => {
-  const button = event.currentTarget;
-  const more = button.getAttribute("aria-expanded") === "false";
-  button.setAttribute("aria-expanded", String(more));
-  button.textContent = more ? "הסתרת חלופות נוספות" : "הצגת חלופות נוספות";
-  refreshSensitivity();
-};
 el("sensitivity-retry").onclick = refreshSensitivity;
+el("methodology-link").onclick = () => { el("methodology").open = true; };
 el("retry").onclick = () => lookup ? refresh() : start();
 start();
