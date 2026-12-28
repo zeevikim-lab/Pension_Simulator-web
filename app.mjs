@@ -224,9 +224,9 @@ function choose(i) {
 }
 
 function compare() {
-  reference = reference ? null : selection;
+  reference = reference ? null : Object.freeze({ ...manifest.baseline });
   el("compare").setAttribute("aria-pressed", String(!!reference));
-  el("compare").textContent = reference ? "סיום השוואה" : "השוואת תרחישים";
+  el("compare").textContent = reference ? "סיום השוואה" : "השוואה לתרחיש הבסיס";
   el("reference").hidden = el("which").hidden = !reference;
   el("snapshot").value = "1";
   refresh();
@@ -390,7 +390,7 @@ function draw() {
     const figure = node("figure");
     if (sets.length > 1)
       figure.append(
-        node("strong", k ? "ב׳ · התרחיש הנבחר" : "א׳ · תרחיש הייחוס"),
+        node("strong", k ? "התרחיש הנבחר" : "תרחיש הבסיס"),
       );
     const divider = (x(3) + x(4)) / 2;
     let svg = `<svg role="img" aria-label="יחס התחלופה לפי רמת שכר. פירוט בטבלה מתחת לתרשים" direction="ltr" width="100%" height="${height + 38}">
@@ -437,19 +437,8 @@ function draw() {
 function headlines(sets, index) {
   el("headline").replaceChildren();
   if (reference) {
-    const changes = axes
-      .filter((a) => reference[a] !== selection[a])
-      .map(
-        (a) =>
-          labels[a][0] +
-          " מ־" +
-          optionLabel(a, reference[a]) +
-          " ל־" +
-          optionLabel(a, selection[a]),
-      );
     el("reference").textContent =
-      "תרחיש א׳ נשמר כייחוס. בחרו תרחיש או שנו הנחות עבור ב׳. " +
-      (changes.join(" · ") || "כרגע התרחישים זהים.");
+      "תרחיש הבסיס: חיסכון רציף מגיל 30, פרישה בגיל 67 לגברים ו־65 לנשים, תשואה ריאלית של 4.5%, משיכת מחצית מהפיצויים, דמי ניהול ממוצעים ב־2024 ושכר מבוטח לפי המחקר. צמיחת שכר ריאלית של 1.5%, הצמדת הקצבה והספים לשכר והפרשות רגילות.";
   }
   sexes.forEach((title, s) => {
     const value = rate(sets[sets.length - 1][s][1], index);
@@ -461,7 +450,7 @@ function headlines(sets, index) {
       box.append(
         node(
           "small",
-          `א׳ ${percent(base)} · שינוי ב־ב׳ ${delta == null ? "לא זמין" : "⁦" + signed(delta) + "⁩ נק׳ אחוז"}`,
+          `בסיס: ${percent(base)} · שינוי: ${delta == null ? "לא זמין" : "⁦" + signed(delta) + "⁩ נק׳ אחוז"}`,
         ),
       );
     }
